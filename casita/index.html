@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Casita de Carton</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🏠 Calculadora de Casita</h1>
+    <p>Ingresa 4 medidas → obtén el área superficial completa</p>
+  </header>
+
+  <div class="contenedor">
+
+    <!-- Columna izquierda: formulario -->
+    <div>
+      <div class="card">
+        <div class="grupo">
+          <label>L1 — Largo de la base (cm)</label>
+          <input type="number" id="L1" placeholder="ej. 180" />
+        </div>
+        <div class="grupo">
+          <label>L2 — Ancho de la base (cm)</label>
+          <input type="number" id="L2" placeholder="ej. 80" />
+        </div>
+        <div class="grupo">
+          <label>h — Alto de las paredes (cm)</label>
+          <input type="number" id="h" placeholder="ej. 70" />
+        </div>
+        <div class="grupo">
+          <label>ht — Alto de la cumbrera (cm)</label>
+          <input type="number" id="ht" placeholder="ej. 40" />
+        </div>
+
+        <div class="opciones">
+          <label><input type="checkbox" id="opt-piso" checked /> Incluir piso</label>
+          <label><input type="checkbox" id="opt-cielo" /> Incluir cielo raso</label>
+        </div>
+
+        <button class="btn" onclick="enviar()">Calcular →</button>
+      </div>
+
+      <p class="canvas-label">Vista isométrica</p>
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <!-- Columna derecha: resultados -->
+    <div class="card" id="resultados">
+
+      <div class="stat-grid">
+        <div class="stat grande">
+          <label>Área Total</label>
+          <span id="r-total">—</span>
+        </div>
+        <div class="stat">
+          <label>Paredes</label>
+          <span id="r-paredes">—</span>
+        </div>
+        <div class="stat">
+          <label>Techo</label>
+          <span id="r-techo">—</span>
+        </div>
+        <div class="stat">
+          <label>Apotema</label>
+          <span id="r-apotema">—</span>
+        </div>
+      </div>
+
+      <p class="canvas-label">Desglose por pieza</p>
+      <div id="tabla"></div>
+
+    </div>
+
+  </div>
+
+  <script src="logica.js"></script>
+</body>
+</html>
